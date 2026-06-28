@@ -1,11 +1,16 @@
+
+import { ChatMessage } from "@/types/chat";
 import ToolPart from "./tool-part";
 
+import { MarkdownRenderer } from "@/components/markdown";
+
 type Props = {
-  role: "user" | "assistant";
-  parts: any[];
+  role: ChatMessage["role"];
+  parts: ChatMessage["parts"];
 };
 
 export function Message({ role, parts }: Props) {
+
   return (
     <div
       className={`p-4 rounded border text-xs max-w-[80%] whitespace-pre-wrap ${role === "user"
@@ -19,7 +24,12 @@ export function Message({ role, parts }: Props) {
 
       {parts.map((part, i) => {
         if (part.type === "text") {
-          return <span key={i}>{part.text}</span>;
+          return (
+            <MarkdownRenderer
+              key={i}
+              content={part.text}
+            />
+          )
         }
         if (part.type.startsWith("tool-")) {
           return (

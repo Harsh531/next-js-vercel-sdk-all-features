@@ -1,9 +1,32 @@
-import { Message } from "./message";
+import { ChatMessage } from '@/types/chat';
+import { Message } from './index';
+import { MarkdownRenderer } from "@/components/markdown"
 
-type Props = {
-    type: "chat" | "generate" | "image" | "vision";
-    data: any;
-};
+type Props =
+    | {
+        type: "chat";
+        data: {
+            messages: ChatMessage[];
+        };
+    }
+    | {
+        type: "generate";
+        data: {
+            text: string;
+        };
+    }
+    | {
+        type: "image";
+        data: {
+            images: string[];
+        };
+    }
+    | {
+        type: "vision";
+        data: {
+            result: string;
+        };
+    };
 
 
 
@@ -26,16 +49,16 @@ export default function AIRenderer({ type, data }: Props) {
 
         case "generate":
             return (
-                <div className="p-4 bg-zinc-900 border border-zinc-800 text-sm whitespace-pre-wrap">
-                    {data.text}
-                </div>
+                <MarkdownRenderer
+                    content={data.text}
+                />
             );
 
         case "image":
             return (
                 <div className="grid grid-cols-2 gap-2">
                     {data.images.map((img: string, i: number) => (
-                        <img key={i} src={img} className="rounded" />
+                        <img key={i} src={img} className="rounded" alt="Generated Image" />
                     ))}
                 </div>
             );

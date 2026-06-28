@@ -1,10 +1,9 @@
 'use client';
 
-import AIRenderer from '@/components/ai-renderer';
-import { Message } from '@/components/message';
 import { useChat } from '@ai-sdk/react';
 import { DefaultChatTransport } from 'ai';
 import React, { FormEvent, useEffect, useRef, useState } from 'react';
+import { AIRenderer } from '@/components/chat';
 
 export default function ToolPage() {
 

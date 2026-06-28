@@ -1,8 +1,8 @@
 "use client";
 
-import AIRenderer from "@/components/ai-renderer";
 import { GenerateResponse } from "@/lib/schemas/generate";
 import { useState } from "react";
+import { AIRenderer } from "@/components/chat";
 
 export default function GeneratePage() {
   const [input, setInput] = useState("");
