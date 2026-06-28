@@ -14,19 +14,19 @@ export default function MarkdownRenderer({ content }: Props) {
             rehypePlugins={[rehypeRaw]}
             components={{
                 h1: ({ children }) => (
-                    <h1 className="text-3xl font-bold mt-6 mb-4">
+                    <h1 className="text-3xl font-bold mt-2 mb-2">
                         {children}
                     </h1>
                 ),
 
                 h2: ({ children }) => (
-                    <h2 className="text-2xl font-semibold mt-5 mb-3">
+                    <h2 className="text-2xl font-semibold mt-2 mb-2">
                         {children}
                     </h2>
                 ),
 
                 h3: ({ children }) => (
-                    <h3 className="text-xl font-semibold mt-4 mb-2">
+                    <h3 className="text-xl font-semibold mt-2 mb-2">
                         {children}
                     </h3>
                 ),
@@ -38,13 +38,13 @@ export default function MarkdownRenderer({ content }: Props) {
                 ),
 
                 ul: ({ children }) => (
-                    <ul className="list-disc ml-6 mb-4">
+                    <ul className="list-disc ml-2 mb-2">
                         {children}
                     </ul>
                 ),
 
                 ol: ({ children }) => (
-                    <ol className="list-decimal ml-6 mb-4">
+                    <ol className="list-decimal ml-2 mb-2">
                         {children}
                     </ol>
                 ),
@@ -56,7 +56,7 @@ export default function MarkdownRenderer({ content }: Props) {
                 ),
 
                 blockquote: ({ children }) => (
-                    <blockquote className="border-l-4 border-emerald-500 pl-4 italic my-4 text-zinc-400">
+                    <blockquote className="border-l-4 border-emerald-500 pl-4 italic my-2 text-zinc-400">
                         {children}
                     </blockquote>
                 ),
@@ -72,7 +72,7 @@ export default function MarkdownRenderer({ content }: Props) {
                 ),
 
                 table: ({ children }) => (
-                    <table className="w-full border border-zinc-700 my-4">
+                    <table className="w-full border border-zinc-700 my-2">
                         {children}
                     </table>
                 ),
@@ -111,7 +111,7 @@ export default function MarkdownRenderer({ content }: Props) {
                 },
 
                 pre: ({ children }) => (
-                    <pre className="bg-zinc-900 rounded-lg p-2 overflow-auto my-4">
+                    <pre className="bg-zinc-900 rounded-lg p-2 overflow-auto my-2">
                         {children}
                     </pre>
                 ),

@@ -13,7 +13,7 @@ export function Message({ role, parts }: Props) {
 
   return (
     <div
-      className={`p-4 rounded border text-xs max-w-[80%] whitespace-pre-wrap ${role === "user"
+      className={`p-2 rounded border text-xs max-w-[80%] whitespace-pre-wrap ${role === "user"
         ? "ml-auto bg-zinc-900 border-emerald-800 text-emerald-400"
         : "mr-auto bg-zinc-900 border-zinc-800 text-zinc-200"
         }`}
